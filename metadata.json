@@ -1,0 +1,6 @@
+{
+  "name": "Privé Wheels",
+  "description": "An ultra-luxury, conversion-focused fractional car membership invitation platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
