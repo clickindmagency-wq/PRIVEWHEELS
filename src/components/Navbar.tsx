@@ -1,12 +1,21 @@
 import React, { useState, useEffect } from 'react';
-import { Phone, Mail, Smartphone, Menu, X, ChevronRight, Crown } from 'lucide-react';
+import { Menu, X, ChevronRight, ShieldCheck, User, Calendar, Calculator, Car, Phone } from 'lucide-react';
 
 interface NavbarProps {
-  onRequestInvitation: () => void;
-  onOpenStatusCheck: () => void;
+  onRequestInvitation: (vehicleName?: string) => void;
+  onOpenCalculator?: () => void;
+  onOpenLogin?: () => void;
+  activeTab?: string;
+  setActiveTab?: (tab: string) => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onRequestInvitation, onOpenStatusCheck }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  onRequestInvitation,
+  onOpenCalculator,
+  onOpenLogin,
+  activeTab = 'home',
+  setActiveTab
+}) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -19,141 +28,152 @@ export const Navbar: React.FC<NavbarProps> = ({ onRequestInvitation, onOpenStatu
   }, []);
 
   const navLinks = [
-    { name: 'HOME', href: '#hero' },
-    { name: 'ABOUT US', href: '#about' },
-    { name: 'BROWSE CARS', href: '#collection' },
-    { name: 'MEMBERSHIP PLANS', href: '#membership' },
-    { name: 'EVENTS', href: '#events' },
-    { name: 'FAQS', href: '#faqs' },
-    { name: 'BLOG', href: '#blog' },
-    { name: 'CONTACT', href: '#contact' },
+    { name: 'HOME', href: '#hero', id: 'home' },
+    { name: 'HOW IT WORKS', href: '#how-it-works', id: 'how-it-works' },
+    { name: 'CARS', href: '#cars', id: 'cars' },
+    { name: 'CALCULATOR', href: '#calculator', id: 'calculator' },
+    { name: 'WHY PRIVEWHEELS', href: '#why-privewheels', id: 'why-privewheels' },
+    { name: 'FAQ', href: '#faq', id: 'faq' },
   ];
+
+  const handleNavClick = (id: string, href: string) => {
+    if (setActiveTab) setActiveTab(id);
+    setMobileMenuOpen(false);
+    const element = document.getElementById(id) || document.querySelector(href);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
-      {/* Top Utility Bar */}
-      <div className="hidden md:block bg-[#120d09]/95 border-b border-amber-900/30 text-[11px] text-[#c2b59b] py-2 px-4 sm:px-8">
+      {/* Top Utility Bar - Dark Gold Accented */}
+      <div className="hidden lg:block bg-[#090a0c]/95 border-b border-[#C8A045]/20 text-[11px] text-neutral-400 py-1.5 px-8">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
-          {/* Contact Info */}
           <div className="flex items-center gap-6">
-            <a href="tel:+919876543210" className="flex items-center gap-1.5 hover:text-amber-400 transition-colors">
-              <Phone className="w-3 h-3 text-amber-500" />
-              <span>+91 98765 43210</span>
-            </a>
-            <a href="mailto:info@privewheels.com" className="flex items-center gap-1.5 hover:text-amber-400 transition-colors">
-              <Mail className="w-3 h-3 text-amber-500" />
-              <span>info@privewheels.com</span>
+            <span className="flex items-center gap-1.5 text-[#C8A045]">
+              <ShieldCheck className="w-3.5 h-3.5" />
+              <span className="font-medium tracking-wide">India's Premier Fractional Luxury Ownership</span>
+            </span>
+            <span className="text-neutral-600">|</span>
+            <a href="tel:+919876543210" className="flex items-center gap-1 hover:text-white transition-colors">
+              <Phone className="w-3 h-3 text-[#C8A045]" />
+              <span>+91 98765 43210 (Bengaluru Concierge)</span>
             </a>
           </div>
 
-          {/* Slogan */}
-          <div className="font-serif-luxury italic text-amber-200/90 text-xs tracking-wider">
-            Your Key to Luxury. Without Ownership.
-          </div>
-
-          {/* App Download Link & Status Check */}
-          <div className="flex items-center gap-5">
-            <button
-              onClick={onOpenStatusCheck}
-              className="text-[10px] text-amber-300/80 hover:text-amber-300 uppercase tracking-wider font-semibold"
-            >
-              Application Status
-            </button>
-            <a
-              href="#download"
-              className="flex items-center gap-1.5 text-neutral-300 hover:text-amber-300 transition-colors"
-            >
-              <span>Download App</span>
-              <Smartphone className="w-3 h-3 text-amber-400" />
-            </a>
+          <div className="flex items-center gap-6 text-[10px] tracking-wider uppercase font-semibold">
+            <span className="text-amber-400/90 font-mono">12-MEMBER GROUPS • 45 DAYS/YEAR • 9.33% CONTRIBUTION</span>
           </div>
         </div>
       </div>
 
-      {/* Main Navigation Bar */}
+      {/* Main Sticky Header */}
       <div
         className={`transition-all duration-300 ${
           scrolled
-            ? 'bg-[#120e0b]/95 backdrop-blur-xl border-b border-amber-500/20 py-3 shadow-[0_10px_30px_rgba(0,0,0,0.8)]'
-            : 'bg-gradient-to-b from-[#14100c]/90 via-[#14100c]/60 to-transparent py-4'
+            ? 'bg-[#0a0b0d]/95 backdrop-blur-xl border-b border-[#C8A045]/30 py-3 shadow-[0_10px_35px_rgba(0,0,0,0.9)]'
+            : 'bg-gradient-to-b from-[#0a0b0d]/95 via-[#0a0b0d]/70 to-transparent py-4 border-b border-white/5'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           
           {/* Brand Logo */}
-          <a href="#hero" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-amber-900/60 via-amber-600/30 to-black border border-amber-500/50 flex items-center justify-center shadow-[0_0_15px_rgba(212,175,55,0.25)] group-hover:scale-105 transition-transform">
-              <Crown className="w-5 h-5 text-amber-400" />
-            </div>
-            <div className="flex flex-col">
-              <span className="font-cinzel text-xl font-bold tracking-[0.22em] text-white flex items-center gap-1">
-                PRIVÉ <span className="text-gold-gradient font-light">WHEELS</span>
-              </span>
-              <span className="text-[8px] tracking-[0.35em] uppercase text-amber-400/80 font-semibold -mt-0.5">
-                Luxury Car Registry
-              </span>
-            </div>
+          <a
+            href="#hero"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavClick('home', '#hero');
+            }}
+            className="flex items-center group py-0.5"
+          >
+            <img
+              src="/logo.png"
+              alt="Privé Wheels"
+              className="h-14 sm:h-[68px] w-auto object-contain transition-transform group-hover:scale-105"
+            />
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden xl:flex items-center gap-6">
+          <nav className="hidden lg:flex items-center gap-7">
             {navLinks.map((link) => (
               <a
-                key={link.name}
+                key={link.id}
                 href={link.href}
-                className="text-[11px] font-semibold tracking-wider text-[#d8cebc] hover:text-amber-300 transition-colors relative group py-1"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick(link.id, link.href);
+                }}
+                className={`text-[11px] font-semibold tracking-[0.15em] transition-colors relative py-1 ${
+                  activeTab === link.id
+                    ? 'text-[#C8A045]'
+                    : 'text-neutral-300 hover:text-[#C8A045]'
+                }`}
               >
                 {link.name}
-                <span className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-amber-400 group-hover:w-full transition-all duration-300"></span>
+                {activeTab === link.id && (
+                  <span className="absolute bottom-0 left-0 w-full h-[1.5px] bg-[#C8A045]"></span>
+                )}
               </a>
             ))}
           </nav>
 
-          {/* Desktop CTA */}
-          <div className="hidden lg:flex items-center gap-4">
+          {/* Desktop Actions */}
+          <div className="hidden sm:flex items-center gap-3">
             <button
-              onClick={onRequestInvitation}
-              id="header-become-member-btn"
-              className="px-6 py-2.5 rounded-full bg-gradient-to-r from-[#d4af37] via-[#e5c158] to-[#b89028] text-black font-semibold text-xs tracking-wider uppercase shadow-[0_0_20px_rgba(212,175,55,0.3)] hover:shadow-[0_0_30px_rgba(212,175,55,0.5)] transition-all transform hover:-translate-y-0.5"
+              onClick={onOpenLogin}
+              className="px-4 py-2 rounded-full border border-[#C8A045]/50 text-[#C8A045] hover:bg-[#C8A045]/10 text-xs font-semibold tracking-wider uppercase transition-all flex items-center gap-1.5"
             >
-              Become a Member
+              <User className="w-3.5 h-3.5" />
+              <span>MEMBER LOGIN</span>
+            </button>
+
+            <button
+              onClick={() => onRequestInvitation()}
+              id="header-reserve-btn"
+              className="px-5 py-2 rounded-full bg-gradient-to-r from-[#C8A045] via-[#dfb858] to-[#ab8428] text-black font-semibold text-xs tracking-wider uppercase shadow-[0_0_20px_rgba(200,160,69,0.35)] hover:shadow-[0_0_30px_rgba(200,160,69,0.6)] transition-all transform hover:-translate-y-0.5"
+            >
+              RESERVE MEMBERSHIP
             </button>
           </div>
 
-          {/* Mobile Menu Button */}
-          <div className="flex xl:hidden items-center gap-3">
+          {/* Mobile Hamburger Toggle */}
+          <div className="flex lg:hidden items-center gap-2">
             <button
-              onClick={onRequestInvitation}
-              className="lg:hidden px-4 py-2 rounded-full bg-amber-400 text-black font-semibold text-[10px] tracking-wider uppercase"
+              onClick={onOpenLogin}
+              className="px-3 py-1.5 rounded-full border border-[#C8A045]/60 text-[#C8A045] text-[10px] font-semibold tracking-wider uppercase"
             >
-              Join
+              LOGIN
             </button>
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              id="mobile-menu-toggle"
-              className="p-2 text-neutral-300 hover:text-amber-400 focus:outline-none"
+              className="p-2 text-neutral-300 hover:text-[#C8A045] focus:outline-none"
+              aria-label="Toggle menu"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6 text-amber-400" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? <X className="w-6 h-6 text-[#C8A045]" /> : <Menu className="w-6 h-6 text-white" />}
             </button>
           </div>
 
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="xl:hidden bg-[#16120e] border-b border-amber-500/20 py-6 px-6 shadow-2xl animate-in fade-in slide-in-from-top-5">
-          <div className="flex flex-col gap-3">
+        <div className="lg:hidden bg-[#0a0b0d] border-b border-[#C8A045]/30 py-6 px-6 shadow-2xl animate-in fade-in slide-in-from-top-4">
+          <div className="flex flex-col gap-2">
             {navLinks.map((link) => (
               <a
-                key={link.name}
+                key={link.id}
                 href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-xs font-semibold tracking-wider text-neutral-200 hover:text-amber-400 py-2.5 border-b border-white/5 flex items-center justify-between"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick(link.id, link.href);
+                }}
+                className="text-xs font-semibold tracking-widest text-neutral-200 hover:text-[#C8A045] py-3 border-b border-white/5 flex items-center justify-between"
               >
                 <span>{link.name}</span>
-                <ChevronRight className="w-4 h-4 text-amber-400" />
+                <ChevronRight className="w-4 h-4 text-[#C8A045]" />
               </a>
             ))}
 
@@ -161,11 +181,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onRequestInvitation, onOpenStatu
               <button
                 onClick={() => {
                   setMobileMenuOpen(false);
-                  onOpenStatusCheck();
+                  if (onOpenLogin) onOpenLogin();
                 }}
-                className="w-full text-center py-2.5 text-xs text-amber-200/80 bg-white/5 rounded-lg border border-amber-500/20"
+                className="w-full py-3 text-xs font-semibold text-[#C8A045] bg-[#C8A045]/10 rounded-lg border border-[#C8A045]/40 text-center tracking-wider uppercase"
               >
-                Check Application Status
+                MEMBER LOGIN
               </button>
 
               <button
@@ -173,9 +193,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onRequestInvitation, onOpenStatu
                   setMobileMenuOpen(false);
                   onRequestInvitation();
                 }}
-                className="w-full py-3 rounded-full bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 text-black font-semibold text-xs tracking-widest uppercase text-center"
+                className="w-full py-3.5 rounded-full bg-gradient-to-r from-[#C8A045] via-[#dfb858] to-[#ab8428] text-black font-bold text-xs tracking-widest uppercase text-center shadow-[0_0_20px_rgba(200,160,69,0.4)]"
               >
-                Become a Member
+                RESERVE MEMBERSHIP
               </button>
             </div>
           </div>

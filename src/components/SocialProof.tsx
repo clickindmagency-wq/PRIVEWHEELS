@@ -1,6 +1,7 @@
 import React from 'react';
 import { TESTIMONIALS } from '../data/mockData';
 import { Star, ShieldCheck, Quote, Crown, Sparkles, Key } from 'lucide-react';
+import { TiltCard } from './TiltCard';
 
 export const SocialProof: React.FC = () => {
   return (
@@ -26,12 +27,14 @@ export const SocialProof: React.FC = () => {
           </p>
         </div>
 
-        {/* Testimonials Grid */}
+        {/* Testimonials Grid with 3D Tilt */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
           {TESTIMONIALS.map((test) => (
-            <div
+            <TiltCard
               key={test.id}
-              className="glass-prive p-8 rounded-3xl border-white/10 flex flex-col justify-between glass-prive-hover relative"
+              tiltMax={8}
+              scale={1.02}
+              className="glass-prive p-8 rounded-3xl border-white/10 flex flex-col justify-between relative bg-[#14100d]"
             >
               <div>
                 {/* Rating & Quote Icon */}
@@ -63,15 +66,15 @@ export const SocialProof: React.FC = () => {
                   <div className="text-[10px] text-neutral-400 font-light">{test.location} | {test.memberSince}</div>
                 </div>
               </div>
-            </div>
+            </TiltCard>
           ))}
         </div>
 
-        {/* Titanium Pass Preview Card */}
-        <div className="max-w-4xl mx-auto glass-prive p-8 sm:p-12 rounded-3xl border-amber-500/40 bg-gradient-to-r from-zinc-950 via-zinc-900 to-emerald-950/40 relative overflow-hidden flex flex-col md:flex-row items-center gap-8">
+        {/* Titanium Pass Preview Card with 3D Tilt */}
+        <TiltCard tiltMax={6} scale={1.01} className="max-w-4xl mx-auto rounded-3xl border border-amber-500/40 bg-gradient-to-r from-zinc-950 via-zinc-900 to-emerald-950/40 p-8 sm:p-12 overflow-hidden flex flex-col md:flex-row items-center gap-8 shadow-2xl">
           
           {/* Card Graphic */}
-          <div className="w-full md:w-80 h-48 rounded-2xl bg-gradient-to-br from-zinc-900 via-black to-zinc-950 border border-amber-500/50 p-6 flex flex-col justify-between shadow-[0_10px_30px_rgba(212,175,55,0.25)] relative overflow-hidden flex-shrink-0 group hover:rotate-1 transition-transform">
+          <div className="w-full md:w-80 h-48 rounded-2xl bg-gradient-to-br from-zinc-900 via-black to-zinc-950 border border-amber-500/50 p-6 flex flex-col justify-between shadow-[0_10px_30px_rgba(212,175,55,0.25)] relative overflow-hidden flex-shrink-0 group">
             <div className="absolute top-0 right-0 w-32 h-32 bg-amber-500/10 rounded-full blur-2xl"></div>
             
             <div className="flex items-center justify-between relative z-10">
@@ -118,7 +121,7 @@ export const SocialProof: React.FC = () => {
             </div>
           </div>
 
-        </div>
+        </TiltCard>
 
       </div>
     </section>

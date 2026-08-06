@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { LIFESTYLE_BENEFITS } from '../data/mockData';
 import { Flag, Utensils, Sparkles, Plane, Ticket, Headphones, CheckCircle2, ChevronRight, X } from 'lucide-react';
 import { LifestyleBenefit } from '../types';
+import { TiltCard } from './TiltCard';
 
 export const LifestyleBenefits: React.FC = () => {
   const [selectedBenefit, setSelectedBenefit] = useState<LifestyleBenefit | null>(null);
@@ -41,25 +42,27 @@ export const LifestyleBenefits: React.FC = () => {
           </p>
         </div>
 
-        {/* Benefits Grid */}
+        {/* Benefits Grid with 3D Tilt Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
           {LIFESTYLE_BENEFITS.map((benefit) => {
             const Icon = getIcon(benefit.iconName);
 
             return (
-              <div
+              <TiltCard
                 key={benefit.id}
-                onClick={() => setSelectedBenefit(benefit)}
-                className="glass-prive rounded-2xl overflow-hidden glass-prive-hover group cursor-pointer border-white/10 flex flex-col justify-between"
+                tiltMax={8}
+                scale={1.03}
+                style={{ cursor: 'pointer' }}
+                className="glass-prive rounded-2xl overflow-hidden group border-white/10 flex flex-col justify-between bg-[#15110d]"
               >
-                <div>
+                <div onClick={() => setSelectedBenefit(benefit)}>
                   {/* Card Image Cover */}
                   <div className="relative h-48 overflow-hidden">
                     <img
                       src={benefit.image}
                       alt={benefit.title}
                       referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/40 to-transparent"></div>
                     
@@ -84,11 +87,14 @@ export const LifestyleBenefits: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="px-6 pb-6 pt-0 flex items-center justify-between text-xs font-semibold text-amber-400">
+                <div
+                  onClick={() => setSelectedBenefit(benefit)}
+                  className="px-6 pb-6 pt-0 flex items-center justify-between text-xs font-semibold text-amber-400 cursor-pointer"
+                >
                   <span>Explore Privilege Details</span>
                   <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </div>
-              </div>
+              </TiltCard>
             );
           })}
         </div>

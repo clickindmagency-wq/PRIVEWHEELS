@@ -1,6 +1,7 @@
 import React from 'react';
 import { MEMBERSHIP_TIERS } from '../data/mockData';
-import { Crown, Check, Sparkles, ArrowRight } from 'lucide-react';
+import { Check, Sparkles, ArrowRight } from 'lucide-react';
+import { TiltCard } from './TiltCard';
 
 interface MembershipTiersProps {
   onRequestInvitation: () => void;
@@ -14,6 +15,7 @@ export const MembershipTiers: React.FC<MembershipTiersProps> = ({ onRequestInvit
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 text-amber-400 font-semibold text-xs tracking-[0.25em] uppercase mb-3">
+            <Sparkles className="w-3.5 h-3.5 text-amber-400" />
             <span>— MEMBERSHIP PLANS —</span>
           </div>
 
@@ -26,19 +28,21 @@ export const MembershipTiers: React.FC<MembershipTiersProps> = ({ onRequestInvit
           </p>
         </div>
 
-        {/* Tiers Grid */}
+        {/* Tiers Grid with 3D Tilt Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch mb-12">
           {MEMBERSHIP_TIERS.map((tier) => (
-            <div
+            <TiltCard
               key={tier.id}
+              tiltMax={10}
+              scale={1.03}
               className={`glass-prive p-8 rounded-3xl flex flex-col justify-between relative transition-all duration-300 bg-[#15110d] ${
                 tier.popular
-                  ? 'border-amber-400/80 shadow-[0_0_40px_rgba(212,175,55,0.2)] lg:-translate-y-2'
+                  ? 'border-amber-400/80 shadow-[0_0_40px_rgba(212,175,55,0.25)] lg:-translate-y-2'
                   : 'border-amber-500/20 hover:border-amber-500/40'
               }`}
             >
               {tier.popular && (
-                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 text-black px-4 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase shadow-md flex items-center gap-1">
+                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 text-black px-4 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase shadow-md flex items-center gap-1 z-30">
                   <Sparkles className="w-3 h-3" />
                   <span>Most Popular Allocation</span>
                 </div>
@@ -84,7 +88,7 @@ export const MembershipTiers: React.FC<MembershipTiersProps> = ({ onRequestInvit
                 </div>
                 <button
                   onClick={onRequestInvitation}
-                  className={`w-full py-3.5 rounded-full text-xs font-semibold tracking-widest uppercase transition-all flex items-center justify-center gap-2 ${
+                  className={`w-full py-3.5 rounded-full text-xs font-semibold tracking-widest uppercase transition-all flex items-center justify-center gap-2 cursor-pointer ${
                     tier.popular
                       ? 'bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 text-black shadow-lg hover:shadow-[0_0_25px_rgba(212,175,55,0.4)]'
                       : 'bg-[#221a14] text-amber-200 hover:bg-amber-400 hover:text-black border border-amber-500/30'
@@ -94,7 +98,7 @@ export const MembershipTiers: React.FC<MembershipTiersProps> = ({ onRequestInvit
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
-            </div>
+            </TiltCard>
           ))}
         </div>
 

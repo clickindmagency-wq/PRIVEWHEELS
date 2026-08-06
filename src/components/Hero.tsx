@@ -1,151 +1,126 @@
 import React from 'react';
-import { Play, ArrowRight, Car, Users, Calendar, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Download, Percent, Calendar, ShieldCheck, Star } from 'lucide-react';
 
 interface HeroProps {
   onRequestInvitation: () => void;
-  onWatchExperience: () => void;
+  onDownloadBrochure: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onRequestInvitation, onWatchExperience }) => {
+export const Hero: React.FC<HeroProps> = ({ onRequestInvitation, onDownloadBrochure }) => {
   return (
-    <section id="hero" className="relative min-h-screen flex flex-col justify-between pt-28 sm:pt-36 pb-12 overflow-hidden bg-[#0c0a08]">
-      {/* Background Image Container */}
+    <section id="hero" className="relative min-h-screen pt-28 pb-16 flex items-center justify-center overflow-hidden bg-[#0a0b0d]">
+      {/* Background Hero Image with Dark Gradient Overlays */}
       <div className="absolute inset-0 z-0">
         <img
-          src="/src/assets/images/prive_hero_villa_1785447721324.jpg"
-          alt="Privé Wheels Luxury Maybach Showcase"
-          referrerPolicy="no-referrer"
-          className="w-full h-full object-cover object-center opacity-40 scale-105"
+          src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&q=80&w=2000"
+          alt="Luxury Black Mercedes S-Class with Chauffeur at Villa"
+          className="w-full h-full object-cover object-center opacity-40 scale-105 transition-transform duration-1000"
         />
-        {/* Vintage warm overlays */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0c0a08] via-[#0c0a08]/70 to-[#0c0a08]/40"></div>
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0c0a08] via-[#0c0a08]/80 to-transparent"></div>
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-amber-900/20 via-transparent to-[#0c0a08]"></div>
+        {/* Cinematic Radial and Linear Dark Gradients */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0b0d] via-[#0a0b0d]/70 to-[#0a0b0d]/80" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0a0b0d] via-transparent to-[#0a0b0d]" />
       </div>
 
-      {/* Main Hero Grid Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          
-          {/* Left Text Column */}
-          <div className="lg:col-span-7">
+      {/* Decorative Gold Ambient Glow */}
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-[#C8A045]/15 blur-[120px] rounded-full pointer-events-none z-0" />
+
+      {/* Main Content Container */}
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-8">
+        
+        {/* Exclusive Invitation Badge */}
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#161410] border border-[#C8A045]/40 backdrop-blur-md mb-8 shadow-[0_0_20px_rgba(200,160,69,0.15)]">
+          <span className="w-2 h-2 rounded-full bg-[#C8A045] animate-pulse" />
+          <span className="text-[11px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-[#C8A045]">
+            India's First Chauffeur-Driven Fractional Ownership
+          </span>
+        </div>
+
+        {/* Main Headline */}
+        <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold text-white tracking-tight leading-[1.1] mb-6">
+          Luxury Ownership.
+          <br />
+          <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-[#e6c265] via-[#C8A045] to-[#997722]">
+            Without the Full Cost.
+          </span>
+        </h1>
+
+        {/* Subheadline */}
+        <p className="max-w-3xl mx-auto text-base sm:text-xl text-neutral-300 font-light leading-relaxed mb-10">
+          Join a <span className="text-white font-semibold">12-member ownership group</span> and enjoy premium chauffeur-driven cars for <span className="text-[#C8A045] font-semibold">45 days every year</span> at just <span className="text-white font-semibold">9.33% of the vehicle value</span>.
+        </p>
+
+        {/* CTAs Row */}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+          <button
+            onClick={onRequestInvitation}
+            className="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-[#C8A045] via-[#dfb858] to-[#ab8428] text-black font-bold text-sm tracking-widest uppercase shadow-[0_0_30px_rgba(200,160,69,0.4)] hover:shadow-[0_0_40px_rgba(200,160,69,0.7)] transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2 group"
+          >
+            <span>RESERVE MEMBERSHIP</span>
+            <ArrowRight className="w-4 h-4 text-black group-hover:translate-x-1 transition-transform" />
+          </button>
+
+          <button
+            onClick={onDownloadBrochure}
+            className="w-full sm:w-auto px-8 py-4 rounded-full bg-black/60 border border-[#C8A045]/50 text-white hover:text-[#C8A045] hover:border-[#C8A045] font-semibold text-sm tracking-widest uppercase transition-all backdrop-blur-md flex items-center justify-center gap-2"
+          >
+            <Download className="w-4 h-4 text-[#C8A045]" />
+            <span>DOWNLOAD BROCHURE</span>
+          </button>
+        </div>
+
+        {/* Framed 3 Key Stats Row (matching exact mobile screenshot framed card) */}
+        <div className="max-w-4xl mx-auto bg-[#121317]/90 border border-[#C8A045]/30 rounded-2xl p-4 sm:p-6 backdrop-blur-xl shadow-[0_15px_40px_rgba(0,0,0,0.8)]">
+          <div className="grid grid-cols-3 divide-x divide-[#C8A045]/20">
             
-            {/* Tagline Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 mb-6 backdrop-blur-md">
-              <span className="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-              <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-300">
-                Pinnacle Fractional Car Membership
-              </span>
-            </div>
-
-            {/* Main Headline matching screenshot */}
-            <h1 className="font-display-luxury text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.1] mb-6">
-              Drive Luxury <br />
-              <span className="text-gold-gradient italic font-serif-luxury font-normal">Without </span>
-              <span>Ownership</span>
-            </h1>
-
-            {/* Subheadline matching screenshot */}
-            <p className="text-base sm:text-lg text-[#c8bfae] font-light max-w-xl leading-relaxed mb-8">
-              Experience the prestige of luxury cars at a fraction of the cost. Enjoy 100+ luxury cars without maintenance, insurance, or depreciation worries.
-            </p>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-5">
-              <a
-                href="#membership"
-                className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-gradient-to-r from-[#d4af37] via-[#e5c158] to-[#b89028] text-black font-semibold text-xs tracking-wider uppercase shadow-[0_0_25px_rgba(212,175,55,0.35)] hover:shadow-[0_0_40px_rgba(212,175,55,0.55)] transition-all transform hover:-translate-y-0.5"
-              >
-                <span>Explore Membership Plans</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
-
-              <button
-                onClick={onWatchExperience}
-                className="group inline-flex items-center gap-3 px-6 py-3.5 rounded-full bg-zinc-900/80 border border-amber-500/30 text-white hover:border-amber-400 transition-colors backdrop-blur-md"
-              >
-                <div className="w-8 h-8 rounded-full bg-amber-400/20 border border-amber-400/60 flex items-center justify-center text-amber-400 group-hover:bg-amber-400 group-hover:text-black transition-colors">
-                  <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
+            {/* Stat 1: 9.33% */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 px-2 sm:px-6 py-2">
+              <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#C8A045]/10 border border-[#C8A045]/40 flex items-center justify-center shrink-0">
+                <Percent className="w-4 h-4 sm:w-5 sm:h-5 text-[#C8A045]" />
+              </div>
+              <div className="text-center sm:text-left">
+                <div className="text-xl sm:text-3xl font-bold text-white tracking-tight">
+                  9.33<span className="text-[#C8A045] text-base sm:text-xl">%</span>
                 </div>
-                <span className="text-xs font-semibold tracking-wider uppercase text-neutral-200">Watch Video</span>
-              </button>
-            </div>
-
-          </div>
-
-          {/* Right Featured Car Image Box */}
-          <div className="lg:col-span-5 relative">
-            <div className="relative rounded-2xl overflow-hidden border border-amber-500/30 shadow-[0_0_50px_rgba(212,175,55,0.15)] bg-zinc-900/80">
-              <img
-                src="/src/assets/images/prive_rolls_spectre_1785447746198.jpg"
-                alt="Mercedes Maybach S-Class / Spectre"
-                referrerPolicy="no-referrer"
-                className="w-full h-80 sm:h-96 object-cover object-center transform hover:scale-105 transition-transform duration-700"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
-              
-              <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-[#14100d]/90 backdrop-blur-md border border-amber-500/30 flex items-center justify-between">
-                <div>
-                  <div className="text-[10px] text-amber-400 font-semibold uppercase tracking-widest">Flagship Fleet</div>
-                  <div className="text-sm font-bold text-white">Mercedes-Maybach S 680</div>
-                </div>
-                <div className="text-xs font-bold text-amber-300">
-                  9.33% Share
+                <div className="text-[9px] sm:text-xs text-neutral-400 uppercase tracking-wider font-medium">
+                  Initial Contribution
                 </div>
               </div>
             </div>
-          </div>
 
+            {/* Stat 2: 45 Days */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 px-2 sm:px-6 py-2">
+              <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#C8A045]/10 border border-[#C8A045]/40 flex items-center justify-center shrink-0">
+                <Calendar className="w-4 h-4 sm:w-5 sm:h-5 text-[#C8A045]" />
+              </div>
+              <div className="text-center sm:text-left">
+                <div className="text-xl sm:text-3xl font-bold text-white tracking-tight">
+                  45 <span className="text-[#C8A045] text-base sm:text-xl">Days</span>
+                </div>
+                <div className="text-[9px] sm:text-xs text-neutral-400 uppercase tracking-wider font-medium">
+                  Every Year
+                </div>
+              </div>
+            </div>
+
+            {/* Stat 3: 5 Year Membership */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 px-2 sm:px-6 py-2">
+              <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#C8A045]/10 border border-[#C8A045]/40 flex items-center justify-center shrink-0">
+                <Star className="w-4 h-4 sm:w-5 sm:h-5 text-[#C8A045]" />
+              </div>
+              <div className="text-center sm:text-left">
+                <div className="text-xl sm:text-3xl font-bold text-white tracking-tight">
+                  5 <span className="text-[#C8A045] text-base sm:text-xl">Years</span>
+                </div>
+                <div className="text-[9px] sm:text-xs text-neutral-400 uppercase tracking-wider font-medium">
+                  Membership Tenure
+                </div>
+              </div>
+            </div>
+
+          </div>
         </div>
+
       </div>
-
-      {/* Stats Counter Bar Across Bottom (Matches Screenshot) */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
-        <div className="glass-prive rounded-2xl border-amber-500/30 p-6 sm:p-8 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center divide-y lg:divide-y-0 lg:divide-x divide-amber-500/20">
-          
-          <div className="flex items-center justify-center gap-4 pt-4 lg:pt-0">
-            <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
-              <Car className="w-6 h-6" />
-            </div>
-            <div className="text-left">
-              <div className="font-display-luxury text-2xl sm:text-3xl font-bold text-white">100+</div>
-              <div className="text-xs text-[#b8ad98] uppercase tracking-wider font-medium">Luxury Cars</div>
-            </div>
-          </div>
-
-          <div className="flex items-center justify-center gap-4 pt-4 lg:pt-0">
-            <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
-              <Users className="w-6 h-6" />
-            </div>
-            <div className="text-left">
-              <div className="font-display-luxury text-2xl sm:text-3xl font-bold text-white">90+</div>
-              <div className="text-xs text-[#b8ad98] uppercase tracking-wider font-medium">Elite Members</div>
-            </div>
-          </div>
-
-          <div className="flex items-center justify-center gap-4 pt-4 lg:pt-0">
-            <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
-              <Calendar className="w-6 h-6" />
-            </div>
-            <div className="text-left">
-              <div className="font-display-luxury text-2xl sm:text-3xl font-bold text-white">14+</div>
-              <div className="text-xs text-[#b8ad98] uppercase tracking-wider font-medium">Exclusive Events</div>
-            </div>
-          </div>
-
-          <div className="flex items-center justify-center gap-4 pt-4 lg:pt-0">
-            <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
-              <ShieldCheck className="w-6 h-6" />
-            </div>
-            <div className="text-left">
-              <div className="font-display-luxury text-2xl sm:text-3xl font-bold text-white">5</div>
-              <div className="text-xs text-[#b8ad98] uppercase tracking-wider font-medium">Years of Excellence</div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
     </section>
   );
 };
