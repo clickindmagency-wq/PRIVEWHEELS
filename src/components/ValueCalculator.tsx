@@ -44,10 +44,10 @@ export const ValueCalculator: React.FC<ValueCalculatorProps> = ({ onRequestInvit
   };
 
   return (
-    <div className="bg-[#0a0b0d]">
+    <div className="bg-gradient-to-b from-[#141622] via-[#171a26] to-[#151724]">
       
       {/* 1. WHY PRIVEWHEELS SECTION */}
-      <section id="why-privewheels" className="py-24 relative overflow-hidden border-b border-white/5">
+      <section id="why-privewheels" className="py-24 relative overflow-hidden border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-3xl mx-auto mb-16">

@@ -8,21 +8,21 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({ onRequestInvitation, onDownloadBrochure }) => {
   return (
-    <section id="hero" className="relative min-h-screen pt-28 pb-16 flex items-center justify-center overflow-hidden bg-[#0a0b0d]">
+    <section id="hero" className="relative min-h-screen pt-32 pb-20 flex items-center justify-center overflow-hidden bg-gradient-to-b from-[#181b28] via-[#141620] to-[#12141c]">
       {/* Background Hero Image with Dark Gradient Overlays */}
       <div className="absolute inset-0 z-0">
         <img
           src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&q=80&w=2000"
           alt="Luxury Black Mercedes S-Class with Chauffeur at Villa"
-          className="w-full h-full object-cover object-center opacity-40 scale-105 transition-transform duration-1000"
+          className="w-full h-full object-cover object-center opacity-30 scale-105 transition-transform duration-1000"
         />
         {/* Cinematic Radial and Linear Dark Gradients */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0b0d] via-[#0a0b0d]/70 to-[#0a0b0d]/80" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0a0b0d] via-transparent to-[#0a0b0d]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#12141c] via-[#141620]/80 to-[#181b28]/90" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#12141c] via-transparent to-[#12141c]" />
       </div>
 
       {/* Decorative Gold Ambient Glow */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-[#C8A045]/15 blur-[120px] rounded-full pointer-events-none z-0" />
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-[#C8A045]/20 blur-[130px] rounded-full pointer-events-none z-0" />
 
       {/* Main Content Container */}
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-8">

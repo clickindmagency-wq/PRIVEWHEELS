@@ -8,7 +8,7 @@ interface FinalCTAProps {
 
 export const FinalCTA: React.FC<FinalCTAProps> = ({ onRequestInvitation, onDownloadBrochure }) => {
   return (
-    <section className="py-24 bg-[#0a0b0d] relative overflow-hidden border-b border-white/5">
+    <section className="py-24 bg-gradient-to-b from-[#141624] via-[#171a28] to-[#121420] relative overflow-hidden border-b border-white/10">
       {/* Background radial glow */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-[#C8A045]/15 via-transparent to-transparent pointer-events-none" />
 

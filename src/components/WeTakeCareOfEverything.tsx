@@ -41,7 +41,7 @@ export const WeTakeCareOfEverything: React.FC = () => {
   ];
 
   return (
-    <section className="py-24 bg-[#0a0b0d] relative overflow-hidden border-b border-white/5">
+    <section className="py-24 bg-gradient-to-b from-[#151724] via-[#181a28] to-[#141622] relative overflow-hidden border-b border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}

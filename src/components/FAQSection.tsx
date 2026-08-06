@@ -20,7 +20,7 @@ export const FAQSection: React.FC = () => {
   ];
 
   return (
-    <section id="faq" className="py-24 bg-[#0a0b0d] relative border-b border-white/5">
+    <section id="faq" className="py-24 bg-gradient-to-b from-[#161826] via-[#181a28] to-[#141622] relative border-b border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Why Trust Us & Video / Spotlight Grid */}

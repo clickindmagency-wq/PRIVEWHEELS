@@ -7,7 +7,7 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="bg-[#07080a] text-neutral-400 py-16 border-t border-white/5 text-xs">
+    <footer className="bg-[#12141e] text-neutral-300 py-16 border-t border-[#C8A045]/20 text-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Top Footer Grid */}
